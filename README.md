@@ -9,6 +9,7 @@ Built on top of [**Fabric API MCP Server**](https://github.com/chapmanjw/minecra
 ## What's in this repo
 
 - [`extensions/mc-chat.ts`](extensions/mc-chat.ts) — an `omp` extension that subscribes to Minecraft's `player.chat` events, polls for messages, injects them into your active `omp` session, and relays replies back to Minecraft chat via `/tellraw`.
+- [`skills/minecraft-mcp/SKILL.md`](skills/minecraft-mcp/SKILL.md) — an `omp` skill teaching the agent how to use the Minecraft MCP efficiently (batching with `block_fill_batch` / `block_fill_columns`, avoiding TOON/rate-limit/volume traps, and visual verification).
 - [`examples/mcp.json`](examples/mcp.json) — example `~/.omp/agent/mcp.json` entries (disabled by default so `omp` only connects when you want it).
 - [`examples/minecraft_fabric_mcp_config.json`](examples/minecraft_fabric_mcp_config.json) — optional mod config bumping `rate_limit_rpm` to `600` for polling + heavy building.
 
@@ -46,11 +47,12 @@ Add the entries from [`examples/mcp.json`](examples/mcp.json) to `~/.omp/agent/m
 }
 ```
 
-### 3. Install the in-game chat extension
+### 3. Install the in-game chat extension & skill
 
 ```bash
-mkdir -p ~/.omp/agent/extensions
+mkdir -p ~/.omp/agent/extensions ~/.omp/agent/skills/minecraft-mcp
 cp extensions/mc-chat.ts ~/.omp/agent/extensions/mc-chat.ts
+cp skills/minecraft-mcp/SKILL.md ~/.omp/agent/skills/minecraft-mcp/SKILL.md
 ```
 
 ## Usage
